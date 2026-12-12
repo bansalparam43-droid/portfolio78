@@ -1,0 +1,1055 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ronak | Creative Designer & Video Editor</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #0b0b12;
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+
+:root {
+  --pink: #ff4fa3;
+  --purple: #965cff;
+  --orange: #ff994f;
+  --muted: #aaa6b8;
+}
+
+.gradient {
+  background: linear-gradient(90deg,#ff4fa3,#965cff,#ff994f);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+nav {
+  height: 85px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0b0b12eF;
+  border-bottom: 1px solid #ffffff15;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--pink); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.nav-links a:hover { color: var(--pink); }
+
+.nav-btn {
+  background: linear-gradient(90deg,var(--pink),var(--purple));
+  padding: 12px 23px;
+  border-radius: 30px;
+  color: white !important;
+}
+
+.menu {
+  display: none;
+  background: none;
+  color: white;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 680px;
+  padding: 90px 8%;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 50px;
+  position: relative;
+}
+
+.hero-content { z-index: 2; }
+
+.tag {
+  color: var(--pink);
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(55px,7vw,90px);
+  font-weight: 900;
+  line-height: .98;
+  letter-spacing: -4px;
+}
+
+.hero-desc {
+  max-width: 490px;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 15px;
+  margin-top: 28px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 15px 25px;
+  border-radius: 40px;
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+  font-size: 14px;
+  transition: .3s;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg,var(--pink),var(--purple));
+}
+
+.btn-outline {
+  border: 1px solid #ffffff50;
+}
+
+.btn:hover { transform: translateY(-5px); }
+
+.social {
+  display: flex;
+  gap: 25px;
+  margin-top: 45px;
+  flex-wrap: wrap;
+}
+
+.social a {
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.social a:hover { color: var(--pink); }
+
+/* HERO ART */
+
+.hero-art {
+  min-height: 440px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.glow {
+  width: 340px;
+  height: 340px;
+  background: linear-gradient(135deg,var(--pink),var(--purple));
+  filter: blur(100px);
+  opacity: .55;
+  position: absolute;
+}
+
+.art-card {
+  width: 310px;
+  height: 380px;
+  padding: 27px;
+  border-radius: 25px;
+  position: relative;
+  background: linear-gradient(145deg,#ff56a7,#8749ee,#ff9955);
+  transform: rotate(-6deg);
+  box-shadow: 0 30px 80px #9a3dba55;
+  animation: float 4s ease-in-out infinite;
+}
+
+.art-card small {
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.art-symbol {
+  font-size: 110px;
+  text-align: center;
+  margin: 12px 0;
+}
+
+.art-card h2 {
+  font-size: 46px;
+  line-height: .95;
+  font-weight: 900;
+}
+
+.art-card .bottom {
+  position: absolute;
+  bottom: 25px;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.floating {
+  position: absolute;
+  bottom: 30px;
+  right: 0;
+  background: white;
+  color: #111;
+  padding: 14px 20px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-18px) rotate(-3deg); }
+}
+
+/* SECTIONS */
+
+section:not(.hero) {
+  padding: 100px 8%;
+  border-top: 1px solid #ffffff13;
+}
+
+.label {
+  color: var(--pink);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.heading {
+  font-size: clamp(38px,5vw,62px);
+  line-height: 1.1;
+  letter-spacing: -2px;
+  margin-bottom: 40px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 60px;
+}
+
+.about-text p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 2;
+  margin-bottom: 20px;
+}
+
+.stats {
+  display: flex;
+  gap: 45px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.stats h3 {
+  font-size: 35px;
+  color: var(--orange);
+}
+
+.stats p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* SKILLS */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.skill-card {
+  padding: 32px;
+  background: #171522;
+  border: 1px solid #ffffff12;
+  border-radius: 20px;
+  transition: .35s;
+}
+
+.skill-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--pink);
+  background: #20192d;
+}
+
+.skill-card .icon {
+  font-size: 38px;
+}
+
+.skill-card h3 {
+  font-size: 20px;
+  margin: 20px 0 10px;
+}
+
+.skill-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* PROJECTS */
+
+.project-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.project-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 45px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 25px;
+}
+
+.project {
+  overflow: hidden;
+  background: #171522;
+  border-radius: 20px;
+}
+
+.project-art {
+  height: 300px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: .4s;
+}
+
+.project-art:hover { transform: scale(1.03); }
+
+.project-art small {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.project-art h3 {
+  font-size: clamp(38px,5vw,65px);
+  font-weight: 900;
+  line-height: .95;
+}
+
+.project-art p {
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.p1 { background: linear-gradient(135deg,#ff5da9,#8749eb); }
+.p2 { background: linear-gradient(135deg,#ffab4f,#ed554f); }
+.p3 { background: linear-gradient(135deg,#5a99ff,#9b57ec); }
+.p4 { background: linear-gradient(135deg,#55d6b5,#397cba); }
+
+.project-info {
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.project-info p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.project-info span {
+  color: var(--pink);
+  font-size: 25px;
+}
+
+/* ADD PROJECT TOOL */
+.add-project-btn {
+  border: 1px solid #ff4fa3;
+  color: #fff;
+  background: transparent;
+  padding: 13px 22px;
+  border-radius: 30px;
+  font: 600 14px 'Outfit', sans-serif;
+  cursor: pointer;
+  transition: .3s;
+  margin-bottom: 42px;
+}
+.add-project-btn:hover { background: linear-gradient(90deg,var(--pink),var(--purple)); transform: translateY(-3px); }
+.project-form {
+  display: none;
+  background: #171522;
+  border: 1px solid #ffffff20;
+  border-radius: 20px;
+  padding: 25px;
+  margin: 0 0 30px;
+  gap: 14px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.project-form.open { display: grid; }
+.project-form input, .project-form textarea {
+  width: 100%; background: #0b0b12; border: 1px solid #ffffff25;
+  color: #fff; padding: 15px; border-radius: 10px; font: 14px 'Outfit',sans-serif;
+}
+.project-form textarea { min-height: 90px; resize: vertical; grid-column: 1 / -1; }
+.project-form input[type=file] { padding: 11px; }
+.project-form .form-actions { display:flex; align-items:center; gap:12px; flex-wrap:wrap; grid-column:1/-1; }
+.project-form .form-note { color:var(--muted); font-size:12px; grid-column:1/-1; }
+.project-form button { border:0; cursor:pointer; font:600 14px 'Outfit',sans-serif; }
+.project-form .cancel-btn { background:transparent; color:#ccc; padding:12px 18px; }
+.uploaded-project .project-art { background-size:cover; background-position:center; position:relative; }
+.uploaded-project .project-art::before { content:''; position:absolute; inset:0; background:linear-gradient(180deg,#0002,#0009); }
+.uploaded-project .project-art > * { position:relative; z-index:1; }
+.project-delete { border:1px solid #ffffff30; color:#fff; background:transparent; border-radius:20px; padding:7px 11px; cursor:pointer; font-size:12px; }
+@media(max-width:650px) { .project-form { grid-template-columns:1fr; } .project-form textarea,.project-form .form-actions,.project-form .form-note { grid-column:1; } }
+
+/* PROCESS */
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 18px;
+}
+
+.process-card {
+  padding: 25px;
+  border: 1px solid #ffffff20;
+  border-radius: 18px;
+}
+
+.process-card span {
+  font-size: 30px;
+  color: var(--pink);
+  font-weight: 800;
+}
+
+.process-card h3 { margin: 20px 0 10px; }
+
+.process-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+  text-align: center;
+}
+
+.contact h2 {
+  font-size: clamp(48px,7vw,85px);
+  line-height: 1.1;
+}
+
+.contact > p {
+  color: var(--muted);
+  margin: 22px 0 30px;
+}
+
+.phone {
+  display: inline-block;
+  color: white;
+  text-decoration: none;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.contact-form {
+  max-width: 570px;
+  margin: 20px auto 0;
+  display: grid;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  background: #171522;
+  border: 1px solid #ffffff22;
+  color: white;
+  padding: 18px;
+  border-radius: 12px;
+  font-family: inherit;
+  outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--pink);
+}
+
+.contact-form textarea {
+  height: 140px;
+  resize: vertical;
+}
+
+.contact-form button {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 8%;
+  border-top: 1px solid #ffffff15;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+footer p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-desc { margin: 25px auto; }
+  .buttons,.social { justify-content: center; }
+
+  .about-grid { grid-template-columns: 1fr; }
+
+  .skills-grid { grid-template-columns: repeat(2,1fr); }
+
+  .process-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:650px) {
+  nav { padding: 0 5%; }
+
+  .menu { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 85px;
+    left: 0;
+    width: 100%;
+    background: #171522;
+    flex-direction: column;
+    padding: 25px;
+  }
+
+  .nav-links.active { display: flex; }
+
+  .hero { padding: 75px 6%; }
+
+  .hero h1 { font-size: 58px; }
+
+  .hero-art { min-height: 400px; }
+
+  .art-card { width: 270px; height: 340px; }
+
+  .art-card h2 { font-size: 40px; }
+
+  section:not(.hero) { padding: 75px 6%; }
+
+  .skills-grid,.projects-grid,.process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .project-heading p { margin-top: -25px; }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">RONAK<span>.</span></div>
+
+  <button class="menu" id="menu">☰</button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact" class="nav-btn">Let's Talk ↗</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+  <div class="hero-content">
+    <div class="tag">✦ GRAPHIC DESIGNER & VIDEO EDITOR</div>
+
+    <h1>
+      DESIGN.<br>
+      <span class="gradient">CREATE.</span><br>
+      INSPIRE.
+    </h1>
+
+    <p class="hero-desc">
+      Hi, I'm Ronak! I transform creative ideas into
+      powerful visual experiences. From stunning graphic
+      designs to cinematic video edits, I bring creativity
+      and imagination to every project.
+    </p>
+
+    <div class="buttons">
+      <a href="#projects" class="btn btn-primary">Explore My Work ↗</a>
+      <a href="#contact" class="btn btn-outline">Contact Me</a>
+    </div>
+
+    <div class="social">
+      <a href="#contact">Let's Collaborate ↗</a>
+      <a href="tel:7982351229">Call Me ↗</a>
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <div class="glow"></div>
+
+    <div class="art-card">
+      <small>RONAK / CREATIVE STUDIO</small>
+      <div class="art-symbol">✳</div>
+      <h2>THINK.<br>MAKE.<br>INSPIRE.</h2>
+      <div class="bottom">DESIGN × MOTION × ART</div>
+    </div>
+
+    <div class="floating">✦ AVAILABLE FOR PROJECTS</div>
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+
+    <div>
+      <div class="label">01 / ABOUT ME</div>
+      <h2 class="heading">
+        Creativity<br>
+        has no <span class="gradient">limits.</span>
+      </h2>
+    </div>
+
+    <div class="about-text">
+      <p>
+        I'm Ronak, a Graphic Designer and Video Editor
+        passionate about visual storytelling, creative
+        branding and modern digital design.
+      </p>
+
+      <p>
+        I enjoy creating unique logos, posters, social media
+        graphics, professional video edits and motion graphics.
+        My focus is to turn ordinary ideas into extraordinary
+        visual experiences.
+      </p>
+
+      <div class="stats">
+        <div><h3>06+</h3><p>Creative Tools</p></div>
+        <div><h3>02</h3><p>Creative Fields</p></div>
+        <div><h3>100%</h3><p>Passion</p></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+
+  <div class="label">02 / MY EXPERTISE</div>
+
+  <h2 class="heading">
+    Tools behind<br><span class="gradient">my creativity.</span>
+  </h2>
+
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="icon">🎬</div>
+      <h3>Adobe Premiere Pro</h3>
+      <p>Professional video editing, storytelling and cinematic sequences.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">✨</div>
+      <h3>Adobe After Effects</h3>
+      <p>Motion graphics, visual effects and creative animations.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">🎨</div>
+      <h3>CorelDRAW</h3>
+      <p>Vector graphics, print designs and creative branding.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">🖌️</div>
+      <h3>Adobe Photoshop</h3>
+      <p>Photo manipulation, retouching and creative compositions.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">✏️</div>
+      <h3>Adobe Illustrator</h3>
+      <p>Logo design, illustrations and vector artwork.</p>
+    </div>
+
+    <div class="skill-card">
+      <div class="icon">📐</div>
+      <h3>Adobe InDesign</h3>
+      <p>Editorial layouts, brochures, magazines and typography.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+
+  <div class="label">03 / SELECTED WORK</div>
+
+  <div class="project-heading">
+    <h2 class="heading">
+      My creative<br><span class="gradient">showcase.</span>
+    </h2>
+    <p>Ideas transformed into visual experiences.</p>
+  </div>
+
+  <button class="add-project-btn" id="showProjectForm" type="button">＋ Add My Project</button>
+
+  <form class="project-form" id="projectForm">
+    <input id="projectTitle" type="text" placeholder="Project title" maxlength="45" required>
+    <input id="projectCategory" type="text" placeholder="Category (e.g. Logo Design)" maxlength="45" required>
+    <textarea id="projectDescription" placeholder="Short project description" maxlength="180" required></textarea>
+    <input id="projectImage" type="file" accept="image/*" required>
+    <input id="projectLink" type="url" placeholder="Project link (optional, https://...)">
+    <p class="form-note">Choose a project image from your computer. Your added projects are saved in this browser.</p>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Save Project ↗</button>
+      <button class="cancel-btn" id="cancelProjectForm" type="button">Cancel</button>
+    </div>
+  </form>
+
+  <div class="projects-grid" id="projectsGrid">
+
+    <div class="project">
+      <div class="project-art p1">
+        <small>PROJECT 01</small>
+        <h3>BRAND<br>IDENTITY.</h3>
+        <p>MAKE IT MEMORABLE</p>
+      </div>
+      <div class="project-info">
+        <div><h3>Brand Identity</h3><p>Logo & Graphic Design</p></div>
+        <span>↗</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-art p2">
+        <small>PROJECT 02</small>
+        <h3>MOTION<br>MAGIC.</h3>
+        <p>BRING IDEAS TO LIFE</p>
+      </div>
+      <div class="project-info">
+        <div><h3>Motion Graphics</h3><p>After Effects</p></div>
+        <span>↗</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-art p3">
+        <small>PROJECT 03</small>
+        <h3>CREATIVE<br>POSTER.</h3>
+        <p>THINK DIFFERENT</p>
+      </div>
+      <div class="project-info">
+        <div><h3>Poster Design</h3><p>Photoshop & Illustrator</p></div>
+        <span>↗</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-art p4">
+        <small>PROJECT 04</small>
+        <h3>VIDEO<br>STORY.</h3>
+        <p>EVERY FRAME MATTERS</p>
+      </div>
+      <div class="project-info">
+        <div><h3>Video Editing</h3><p>Premiere Pro</p></div>
+        <span>↗</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section>
+  <div class="label">04 / MY WORK PROCESS</div>
+
+  <h2 class="heading">
+    From idea to<br><span class="gradient">reality.</span>
+  </h2>
+
+  <div class="process-grid">
+
+    <div class="process-card">
+      <span>01</span>
+      <h3>Discover</h3>
+      <p>Understanding your vision and project requirements.</p>
+    </div>
+
+    <div class="process-card">
+      <span>02</span>
+      <h3>Concept</h3>
+      <p>Developing fresh concepts and creative ideas.</p>
+    </div>
+
+    <div class="process-card">
+      <span>03</span>
+      <h3>Create</h3>
+      <p>Turning concepts into stunning visual designs.</p>
+    </div>
+
+    <div class="process-card">
+      <span>04</span>
+      <h3>Deliver</h3>
+      <p>Presenting polished and professional final work.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+
+  <div class="label">05 / LET'S CONNECT</div>
+
+  <h2>
+    Have an idea?<br>
+    <span class="gradient">Let's create it.</span>
+  </h2>
+
+  <p>Let's work together and create something extraordinary.</p>
+
+  <a class="phone" href="tel:7982351229">
+    +91 79823 51229
+  </a>
+
+  <form class="contact-form" id="contactForm">
+
+    <input type="text" id="name" placeholder="Your Name" required>
+
+    <input type="email" id="email" placeholder="Your Email" required>
+
+    <textarea id="message" placeholder="Tell me about your project..." required></textarea>
+
+    <button class="btn btn-primary" type="submit">
+      Send Message ↗
+    </button>
+
+  </form>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo">RONAK<span>.</span></div>
+
+  <p>Designed with ♥ by Ronak</p>
+
+  <p>© <span id="year"></span> All Rights Reserved.</p>
+</footer>
+
+<script>
+// Mobile navigation
+const menu = document.getElementById("menu");
+const navLinks = document.getElementById("navLinks");
+
+menu.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+  });
+});
+
+// Current year
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// Add and save personal portfolio projects in this browser
+const projectForm = document.getElementById("projectForm");
+const projectsGrid = document.getElementById("projectsGrid");
+const projectStorageKey = "ronakPortfolioProjects";
+
+function getSavedProjects() {
+  try { return JSON.parse(localStorage.getItem(projectStorageKey) || "[]"); }
+  catch (error) { return []; }
+}
+
+function renderSavedProjects() {
+  getSavedProjects().forEach((project, index) => {
+    const card = document.createElement("article");
+    card.className = "project uploaded-project";
+    const art = document.createElement("div");
+    art.className = "project-art";
+    art.style.backgroundImage = `url("${project.image}")`;
+    const label = document.createElement("small"); label.textContent = `MY PROJECT ${String(index + 1).padStart(2,"0")}`;
+    const title = document.createElement("h3"); title.textContent = project.title.toUpperCase();
+    const category = document.createElement("p"); category.textContent = project.category.toUpperCase();
+    art.append(label,title,category);
+    const info = document.createElement("div"); info.className = "project-info";
+    const details = document.createElement("div");
+    const heading = document.createElement("h3"); heading.textContent = project.title;
+    const desc = document.createElement("p"); desc.textContent = project.description;
+    details.append(heading,desc);
+    info.append(details);
+    if (project.link) {
+      const link = document.createElement("a"); link.href = project.link; link.target = "_blank"; link.rel = "noopener noreferrer";
+      link.textContent = "↗"; link.style.cssText = "color:var(--pink);font-size:25px;text-decoration:none"; info.append(link);
+    }
+    const remove = document.createElement("button"); remove.type = "button"; remove.className = "project-delete"; remove.textContent = "Remove";
+    remove.addEventListener("click", () => {
+      const updated = getSavedProjects(); updated.splice(index,1);
+      localStorage.setItem(projectStorageKey,JSON.stringify(updated));
+      document.querySelectorAll(".uploaded-project").forEach(el => el.remove()); renderSavedProjects();
+    });
+    info.append(remove); card.append(art,info); projectsGrid.append(card);
+  });
+}
+
+function closeProjectForm() { projectForm.classList.remove("open"); projectForm.reset(); }
+document.getElementById("showProjectForm").addEventListener("click", () => projectForm.classList.toggle("open"));
+document.getElementById("cancelProjectForm").addEventListener("click", closeProjectForm);
+projectForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const file = document.getElementById("projectImage").files[0];
+  if (!file || !file.type.startsWith("image/")) { alert("Please choose an image for your project."); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      // Resize/compress image so browser storage is less likely to fill up.
+      const canvas = document.createElement("canvas");
+      const scale = Math.min(1, 1000 / Math.max(img.width,img.height));
+      canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+      const project = {
+        title: document.getElementById("projectTitle").value.trim(),
+        category: document.getElementById("projectCategory").value.trim(),
+        description: document.getElementById("projectDescription").value.trim(),
+        link: document.getElementById("projectLink").value.trim(),
+        image: canvas.toDataURL("image/jpeg",0.78)
+      };
+      try {
+        const saved = getSavedProjects(); saved.push(project);
+        localStorage.setItem(projectStorageKey,JSON.stringify(saved));
+        document.querySelectorAll(".uploaded-project").forEach(el => el.remove());
+        renderSavedProjects(); closeProjectForm();
+      } catch (error) { alert("Browser storage is full. Try a smaller image or remove an old project."); }
+    };
+    img.onerror = () => alert("This image could not be opened. Please choose another one.");
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+renderSavedProjects();
+
+// Contact form
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  // Replace this with Ronak's real email address
+  const receiver = "your-email@example.com";
+
+  const subject = encodeURIComponent("New Portfolio Enquiry - " + name);
+
+  const body = encodeURIComponent(
+    "Name: " + name +
+    "\nEmail: " + email +
+    "\nMessage: " + message
+  );
+
+  window.location.href =
+    "mailto:" + receiver + "?subject=" + subject + "&body=" + body;
+});
+</script>
+
+</body>
+</html>
